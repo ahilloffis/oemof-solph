@@ -63,6 +63,7 @@ dependencies = [
     "networkx",
     "oemof.tools >= 0.4.3",
     "oemof.network >= 0.5.1b2",
+    "matplotlib>=3.10.8",
 ]
 license = "MIT"
 license-files = [
@@ -89,6 +90,10 @@ dev = [
     "termcolor",
     "tox",
     "tsam",
+    "highspy>=1.13.1",
+]
+highs = [
+    "highspy>=1.13.1",
 ]
 
 [project.scripts]

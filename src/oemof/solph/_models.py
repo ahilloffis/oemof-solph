@@ -174,8 +174,8 @@ class Model(po.ConcreteModel):
         self.flows = self.es.flows()
 
         self.solver_results = None
-        self.dual = None
-        self.rc = None
+        self.dual = po.Suffix()
+        self.rc = po.Suffix()
 
         if energysystem.periods is not None:
             self._set_discount_rate_with_warning()
@@ -458,7 +458,10 @@ class Model(po.ConcreteModel):
         """
         solve_kwargs = kwargs.get("solve_kwargs", {})
         solver_cmdline_options = kwargs.get("cmdline_options", {})
+
         opt = SolverFactory(solver, solver_io=solver_io)
+        if isinstance(opt, po.UnknownSolver): # If the solver is not found, the solver init args may be problematic
+            opt = SolverFactory(solver)
 
         # set command line options
         options = opt.options
